@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hylex Mod Repository</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  body {
+    background-color: #0d0d0d;
+    color: #f5f5f5;
+    min-height: 100vh;
+  }
+
+  header {
+    background-color: #141414;
+    border-bottom: 1px solid #2a2a2a;
+    padding: 16px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .header-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    background-color: #f5f5f5;
+    color: #0d0d0d;
+    font-weight: 800;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+  }
+
+  .brand h1 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    color: #ffffff;
+  }
+
+  .search-wrap {
+    flex: 1;
+    max-width: 380px;
+    min-width: 220px;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 10px 14px;
+    background-color: #0d0d0d;
+    border: 1px solid #333333;
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+
+  .search-input:focus {
+    border-color: #f5f5f5;
+  }
+
+  main {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 28px 24px 64px;
+  }
+
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #222222;
+    font-size: 13px;
+    color: #a3a3a3;
+  }
+
+  .mod-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .mod-card {
+    background-color: #141414;
+    border: 1px solid #262626;
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .mod-card:hover {
+    border-color: #555555;
+    background-color: #1a1a1a;
+  }
+
+  .mod-icon {
+    width: 72px;
+    height: 72px;
+    min-width: 72px;
+    border-radius: 6px;
+    background-color: #222222;
+    border: 1px solid #333333;
+    object-fit: cover;
+  }
+
+  .mod-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .mod-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+
+  .mod-name {
+    font-size: 17px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .mod-date {
+    font-size: 12px;
+    color: #9e9e9e;
+    background-color: #222222;
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid #333333;
+  }
+
+  .mod-desc {
+    font-size: 14px;
+    color: #c7c7c7;
+    line-height: 1.45;
+  }
+
+  .download-btn {
+    background-color: #f5f5f5;
+    color: #0d0d0d;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+  }
+
+  .download-btn:hover {
+    background-color: #d4d4d4;
+  }
+
+  .download-btn:active {
+    transform: scale(0.98);
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 48px 16px;
+    color: #888888;
+    font-size: 14px;
+    border: 1px dashed #2a2a2a;
+    border-radius: 8px;
+  }
+
+  .pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 28px;
+  }
+
+  .page-btn {
+    background-color: #141414;
+    color: #f5f5f5;
+    border: 1px solid #333333;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .page-btn:hover:not(:disabled) {
+    background-color: #222222;
+    border-color: #555555;
+  }
+
+  .page-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .page-indicator {
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+    min-width: 24px;
+    text-align: center;
+  }
+
+  @media (max-width: 640px) {
+    .mod-card {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .download-btn {
+      width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-mark">H</div>
+      <h1>Hylex Mod Repository</h1>
+    </div>
+    <div class="search-wrap">
+      <input type="text" id="searchInput" class="search-input" placeholder="Search mods..." autocomplete="off">
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="toolbar">
+    <span id="modCount">0 mods</span>
+    <span>Sorted by newest first</span>
+  </div>
+  <div id="modList" class="mod-list"></div>
+  <div id="pagination" class="pagination">
+    <button id="prevPage" class="page-btn" type="button">&lt;</button>
+    <span id="pageIndicator" class="page-indicator">1</span>
+    <button id="nextPage" class="page-btn" type="button">&gt;</button>
+  </div>
+</main>
+
+<script>
+  const mods = [
+    {
+      name: "Farmers Delight",
+      image: "farmersdelight.png",
+      desc: "Farmers Delight adds an expansion to survival by adding new foods, blocks, and just adds new ways to cook foods in Minecraft with tons of variety.",
+      date: "2026-12-16",
+      download: "https://example.com/.zip"
+    },
+    {
+      name: "Mutant More",
+      image: "mutantmore.png",
+      desc: "Mutant More allows you to transform regular mobs into powerful new mutant forms! These mutants are very dangerous and won’t be easy to defeat, but if you do manage to slay them, you’ll be rewarded with an array of useful new items!",
+      date: "2026-12-16",
+      download: "https://example.com/.zip"
+    },
+    {
+      name: "Biomes O Plenty",
+      image: "biomesoplenty.png",
+      desc: "Adds tons of new biomes and blocks to expand survival experience with over 50 new biomes.",
+      date: "2026-12-16",
+      download: "https://example.com/.zip"
+    }
+  ];
+
+  const MODS_PER_PAGE = 6;
+  let currentPage = 1;
+  let currentQuery = "";
+
+  const modListEl = document.getElementById("modList");
+  const modCountEl = document.getElementById("modCount");
+  const searchInputEl = document.getElementById("searchInput");
+  const paginationEl = document.getElementById("pagination");
+  const prevPageBtn = document.getElementById("prevPage");
+  const nextPageBtn = document.getElementById("nextPage");
+  const pageIndicatorEl = document.getElementById("pageIndicator");
+
+  function openInAboutBlank(url) {
+    const win = window.open("about:blank", "_blank");
+    if (!win) return;
+    win.document.open();
+    win.document.write(
+      `<!DOCTYPE html><html><head><title>Download</title><style>body,html{margin:0;padding:0;width:100%;height:100%;background:#0d0d0d;color:#f5f5f5;font-family:sans-serif;display:flex;align-items:center;justify-content:center;overflow:hidden}iframe{border:none;width:100%;height:100%}</style></head><body><iframe src="${url}"></iframe></body></html>`
+    );
+    win.document.close();
+  }
+
+  function formatDate(dateStr) {
+    const d = new Date(dateStr + "T00:00:00");
+    if (isNaN(d.getTime())) return dateStr;
+    return d.toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "short",
+      day: "numeric"
+    });
+  }
+
+  function renderMods() {
+    const q = currentQuery.trim().toLowerCase();
+    const filtered = mods
+      .slice()
+      .sort((a, b) => new Date(b.date) - new Date(a.date))
+      .filter(mod =>
+        mod.name.toLowerCase().includes(q) ||
+        mod.desc.toLowerCase().includes(q)
+      );
+
+    modCountEl.textContent = `${filtered.length} ${filtered.length === 1 ? "mod" : "mods"}`;
+    modListEl.innerHTML = "";
+
+    if (filtered.length === 0) {
+      paginationEl.style.display = "none";
+      const empty = document.createElement("div");
+      empty.className = "empty-state";
+      empty.textContent = "No mods matched your search.";
+      modListEl.appendChild(empty);
+      return;
+    }
+
+    const totalPages = Math.max(1, Math.ceil(filtered.length / MODS_PER_PAGE));
+    if (currentPage > totalPages) currentPage = totalPages;
+
+    const start = (currentPage - 1) * MODS_PER_PAGE;
+    const pageItems = filtered.slice(start, start + MODS_PER_PAGE);
+
+    paginationEl.style.display = "flex";
+    pageIndicatorEl.textContent = String(currentPage);
+    prevPageBtn.disabled = currentPage <= 1;
+    nextPageBtn.disabled = currentPage >= totalPages;
+
+    pageItems.forEach(mod => {
+      const card = document.createElement("div");
+      card.className = "mod-card";
+
+      const img = document.createElement("img");
+      img.className = "mod-icon";
+      img.src = mod.image;
+      img.alt = mod.name;
+      img.onerror = function() {
+        this.onerror = null;
+        this.src = "data:image/svg+xml;utf8," + encodeURIComponent(
+          `<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72"><rect width="72" height="72" fill="#222222"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#888888" font-family="sans-serif" font-size="22" font-weight="bold">${mod.name.charAt(0).toUpperCase()}</text></svg>`
+        );
+      };
+
+      const info = document.createElement("div");
+      info.className = "mod-info";
+
+      const header = document.createElement("div");
+      header.className = "mod-header";
+
+      const title = document.createElement("div");
+      title.className = "mod-name";
+      title.textContent = mod.name;
+
+      const date = document.createElement("span");
+      date.className = "mod-date";
+      date.textContent = formatDate(mod.date);
+
+      header.appendChild(title);
+      header.appendChild(date);
+
+      const desc = document.createElement("p");
+      desc.className = "mod-desc";
+      desc.textContent = mod.desc;
+
+      info.appendChild(header);
+      info.appendChild(desc);
+
+      const btn = document.createElement("button");
+      btn.className = "download-btn";
+      btn.textContent = "Download";
+      btn.addEventListener("click", () => openInAboutBlank(mod.download));
+
+      card.appendChild(img);
+      card.appendChild(info);
+      card.appendChild(btn);
+      modListEl.appendChild(card);
+    });
+  }
+
+  prevPageBtn.addEventListener("click", () => {
+    if (currentPage > 1) {
+      currentPage--;
+      renderMods();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  });
+
+  nextPageBtn.addEventListener("click", () => {
+    currentPage++;
+    renderMods();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  searchInputEl.addEventListener("input", e => {
+    currentQuery = e.target.value;
+    currentPage = 1;
+    renderMods();
+  });
+
+  renderMods();
+</script>
+</body>
+</html>
