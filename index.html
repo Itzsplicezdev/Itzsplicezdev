@@ -5,542 +5,170 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hylex Mod Repository</title>
 <style>
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  }
-
-  body {
-    background-color: #0d0d0d;
-    color: #f5f5f5;
-    min-height: 100vh;
-  }
-
-  header {
-    background-color: #141414;
-    border-bottom: 1px solid #2a2a2a;
-    padding: 16px 24px;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-  }
-
-  .header-inner {
-    max-width: 1040px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .brand-mark {
-    width: 34px;
-    height: 34px;
-    background-color: #f5f5f5;
-    color: #0d0d0d;
-    font-weight: 800;
-    font-size: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 6px;
-  }
-
-  .brand h1 {
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: -0.3px;
-    color: #ffffff;
-  }
-
-  .search-wrap {
-    flex: 1;
-    max-width: 380px;
-    min-width: 220px;
-  }
-
-  .search-input {
-    width: 100%;
-    padding: 10px 14px;
-    background-color: #0d0d0d;
-    border: 1px solid #333333;
-    border-radius: 6px;
-    color: #ffffff;
-    font-size: 14px;
-    outline: none;
-    transition: border-color 0.15s ease;
-  }
-
-  .search-input:focus {
-    border-color: #f5f5f5;
-  }
-
-  main {
-    max-width: 1040px;
-    margin: 0 auto;
-    padding: 28px 24px 64px;
-  }
-
-  .toolbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 18px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid #222222;
-    font-size: 13px;
-    color: #a3a3a3;
-  }
-
-  .mod-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .mod-card {
-    background-color: #141414;
-    border: 1px solid #262626;
-    border-radius: 8px;
-    padding: 16px;
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    transition: border-color 0.15s ease, background-color 0.15s ease;
-  }
-
-  .mod-card:hover {
-    border-color: #555555;
-    background-color: #1a1a1a;
-  }
-
-  .mod-icon {
-    width: 72px;
-    height: 72px;
-    min-width: 72px;
-    border-radius: 6px;
-    background-color: #222222;
-    border: 1px solid #333333;
-    object-fit: cover;
-  }
-
-  .mod-info {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .mod-header {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-bottom: 6px;
-  }
-
-  .mod-name {
-    font-size: 17px;
-    font-weight: 700;
-    color: #ffffff;
-  }
-
-  .mod-date {
-    font-size: 12px;
-    color: #9e9e9e;
-    background-color: #222222;
-    padding: 2px 8px;
-    border-radius: 4px;
-    border: 1px solid #333333;
-  }
-
-  .mod-desc {
-    font-size: 14px;
-    color: #c7c7c7;
-    line-height: 1.45;
-  }
-
-  .download-btn {
-    background-color: #f5f5f5;
-    color: #0d0d0d;
-    border: none;
-    border-radius: 6px;
-    padding: 10px 18px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: background-color 0.15s ease, transform 0.1s ease;
-  }
-
-  .download-btn:hover {
-    background-color: #d4d4d4;
-  }
-
-  .download-btn:active {
-    transform: scale(0.98);
-  }
-
-  .empty-state {
-    text-align: center;
-    padding: 48px 16px;
-    color: #888888;
-    font-size: 14px;
-    border: 1px dashed #2a2a2a;
-    border-radius: 8px;
-  }
-
-  .pagination {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    margin-top: 28px;
-  }
-
-  .page-btn {
-    background-color: #141414;
-    color: #f5f5f5;
-    border: 1px solid #333333;
-    border-radius: 6px;
-    padding: 8px 14px;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background-color 0.15s ease, border-color 0.15s ease;
-  }
-
-  .page-btn:hover:not(:disabled) {
-    background-color: #222222;
-    border-color: #555555;
-  }
-
-  .page-btn:disabled {
-    opacity: 0.35;
-    cursor: not-allowed;
-  }
-
-  .page-indicator {
-    font-size: 14px;
-    font-weight: 600;
-    color: #ffffff;
-    min-width: 24px;
-    text-align: center;
-  }
-
-  @media (max-width: 640px) {
-    .mod-card {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
-    .download-btn {
-      width: 100%;
-    }
-  }
+  * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  body { background:#0d0d0d; color:#f5f5f5; min-height:100vh; }
+  header { background:#141414; border-bottom:1px solid #2a2a2a; padding:16px 24px; position:sticky; top:0; z-index:10; }
+  .wrap { max-width:1040px; margin:0 auto; }
+  header .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  h1 { font-size:20px; letter-spacing:-.3px; }
+  .search { flex:1; max-width:380px; min-width:220px; padding:10px 14px; background:#0d0d0d; border:1px solid #333; border-radius:6px; color:#fff; font-size:14px; }
+  main { padding:24px 24px 64px; }
+  .filters { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+  button, select { background:#141414; color:#f5f5f5; border:1px solid #333; border-radius:6px; padding:8px 14px; font-size:14px; cursor:pointer; }
+  button:hover:not(:disabled) { border-color:#777; }
+  button:disabled { opacity:.35; cursor:not-allowed; }
+  button:focus-visible, select:focus-visible, .search:focus-visible { outline:2px solid #fff; outline-offset:2px; }
+  .filters button[aria-pressed="true"], .download { background:#f5f5f5; color:#0d0d0d; border-color:#f5f5f5; font-weight:600; }
+  .toolbar { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; padding-bottom:12px; border-bottom:1px solid #222; font-size:13px; color:#a3a3a3; }
+  .list { display:grid; gap:12px; }
+  .card { background:#141414; border:1px solid #262626; border-radius:8px; padding:16px; display:flex; align-items:center; gap:18px; }
+  .card:hover { border-color:#555; }
+  .icon { width:72px; height:72px; flex:none; border-radius:6px; background:#222; object-fit:cover; }
+  .info { flex:1; min-width:0; }
+  h2 { font-size:17px; display:inline; margin-right:10px; }
+  .date { font-size:12px; color:#9e9e9e; }
+  .desc { font-size:14px; color:#c7c7c7; line-height:1.45; margin-top:6px; }
+  .requires { font-size:13px; color:#fff; margin-top:6px; }
+  .empty { text-align:center; padding:48px 16px; color:#999; border:1px dashed #2a2a2a; border-radius:8px; }
+  .pages { display:flex; align-items:center; justify-content:center; gap:14px; margin-top:28px; font-size:14px; }
+  @media (max-width:640px) { .card { flex-direction:column; align-items:flex-start; } .download { width:100%; } }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="header-inner">
-    <div class="brand">
-      <h1>Hylex Mod Repository</h1>
-    </div>
-    <div class="search-wrap">
-      <input type="text" id="searchInput" class="search-input" placeholder="Search mods..." autocomplete="off">
-    </div>
+  <div class="wrap">
+    <h1>Hylex Mod Repository</h1>
+    <input type="search" id="search" class="search" placeholder="Search mods (press /)" aria-label="Search mods" autocomplete="off">
   </div>
 </header>
 
-<main>
+<main class="wrap">
+  <div id="filters" class="filters"></div>
   <div class="toolbar">
-    <span id="modCount">0 mods</span>
-    <span>Sorted by newest first</span>
+    <span id="count" aria-live="polite"></span>
+    <select id="sort" aria-label="Sort mods">
+      <option value="new">Newest first</option>
+      <option value="az">Name, A to Z</option>
+    </select>
   </div>
-  <div id="modList" class="mod-list"></div>
-  <div id="pagination" class="pagination">
-    <button id="prevPage" class="page-btn" type="button">&lt;</button>
-    <span id="pageIndicator" class="page-indicator">1</span>
-    <button id="nextPage" class="page-btn" type="button">&gt;</button>
+  <div id="list" class="list"></div>
+  <div id="pages" class="pages">
+    <button id="prev" type="button" aria-label="Previous page">&lt;</button>
+    <span id="indicator"></span>
+    <button id="next" type="button" aria-label="Next page">&gt;</button>
   </div>
 </main>
 
 <script>
+  // To add a mod: [name, category, date, image, Google Drive file ID, description, required mod (optional)]
   const mods = [
-    {
-      name: "Farmers Delight",
-      image: "farmersdelight.png",
-      desc: "Farmers Delight adds an expansion to survival by adding new foods, blocks, and just adds new ways to cook foods in Minecraft with tons of variety.",
-      date: "2026-12-21",
-      download: "https://drive.usercontent.google.com/download?id=1YtWL1iH3L4ywqxYi6pylRQEROzeyyNH6&export=download&authuser=0&confirm=t&uuid=10ffbb9b-1a09-42c2-8316-8366cf29dea9&at=AHZVoIPohAOrzE7yn4aPjwIzlplH:1797899931126"
-    },
-    {
-      name: "Mutant More",
-      image: "mutantmore.png",
-      desc: "Mutant More adds tons of mutant mobs into the game",
-      date: "2026-12-21",
-      download: "https://drive.usercontent.google.com/download?id=15RovLeRtMInwrb8RNx1oA9Z7aeW6IiK0&export=download&authuser=0&confirm=t&uuid=e9ef4344-7d83-4bb8-a2b9-552270848a0b&at=AHZVoIOvM7MjRiMlRRhTepsCZcMv:1797899860288"
-    },
-     {
-      name: "Artifacts",
-      image: "artifacts.png",
-      desc: "Adds various treasure items that can be found through exploration",
-      date: "2026-12-25",
-      download: "https://drive.usercontent.google.com/download?id=1SDvJ5VtH2KiLX5fVX1kqTe6aEWKwNnEs&export=download&authuser=0&confirm=t&uuid=67820c7a-c027-46bb-8175-cb3b24cd01f2&at=AHZVoIO73amtv7-0IWuiz6rzXkhz:1798252473345"
-    },
-      {
-      name: "The Cave Dweller",
-      image: "cavedweller.png",
-      desc: "Adds a horrifying monster, and some extra cave sounds.",
-      date: "2026-12-25",
-      download: "https://drive.usercontent.google.com/download?id=1sEEAQmvnCow7H6CXPQNzwgWOOns_rspn&export=download&authuser=0&confirm=t&uuid=6850f675-112c-41c1-bbee-7342c4bfe42d&at=AHZVoIPU9l-qoMmgR7l-gY7-SYvh:1798252521912"
-    },
-       {
-      name: "Nulls Christmas Decor",
-      image: "nullsdecor.png",
-      desc: "Christmas decorations with dyeable lights, ornamented trees, animated toys, working rocking chairs, and a gift-wrapping table for real player gifts.",
-      date: "2026-12-25",
-      download: "https://drive.usercontent.google.com/download?id=10Nr_VQRg4wdKmzsal1eVG9UGafZC3Jnz&export=download&authuser=0&confirm=t&uuid=5e11a36c-28bc-42df-ac77-22b1802eadd3&at=AHZVoIPgWhHlkARLeM0zvtBk5krx:1798252631207"
-    },
-        {
-      name: "Christmas Delight",
-      image: "christmasdelight.png",
-      desc: "Adds christmas foods to farmers delight",
-      date: "2026-12-25",
-      download: "https://drive.usercontent.google.com/download?id=1N8zwqb80fJaOYfq5AqMQQ2sR4g_mVie2&export=download&authuser=0&confirm=t&uuid=fa09d783-8071-47a7-b1e2-a886803b1ee4&at=AHZVoIP-HFHJdWr8wEYJwy1NsrQj:1798252778395"
-    },
-        {
-      name: "Crabbers Delight",
-      image: "crabbersdelight.png",
-      desc: "Crabber's Delight is an addon for the popular food mod, Farmer's Delight",
-      date: "2026-12-25",
-      download: "https://drive.usercontent.google.com/download?id=1cWOYFS5elGtk8L6aY0Yvo2PTvfGcDhu7&export=download&authuser=0&confirm=t&uuid=a4814625-7715-47f7-8209-426d6e8f2459&at=AHZVoIMvrSXgTfySI78yZj1OTrxC:1798252877643"
-    },
-        {
-      name: "Emerald Armor Mod",
-      image: "emeraldarmor.png",
-      desc: "The Mod adds Emerald Armor and tools",
-      date: "2026-12-25",
-      download: "https://drive.usercontent.google.com/download?id=1HWEMb30J-Rn2rxSmEHstm2jrQJymRijy&export=download&authuser=0&confirm=t&uuid=f41938fa-2c6a-4003-b90e-832fa6d7e175&at=AHZVoIPKMAT-7lm-oF-hw7l4cFOm:1798252978810"
-    },
-        {
-      name: "Enders Delight",
-      image: "endersdelight.png",
-      desc: "🍇A Farmer's Delight which add ender themed food",
-      date: "2026-12-25",
-      download: "https://drive.usercontent.google.com/download?id=19QnaOowb-AuVa8hOkfRDzIWlajAm0NGI&export=download&authuser=0&confirm=t&uuid=260a13e4-d834-4246-8e35-a3c1e97fc736&at=AHZVoIMbh2LfJ6xQUeIxid-qc7oa:1798253057847"
-    },
-         {
-      name: "Epic Knights",
-      image: "epicknights.png",
-      desc: "Adds medieval armor and weapons",
-      date: "2026-12-25",
-      download: "https://drive.usercontent.google.com/download?id=1vEY6knmpMXpNY-LJBI614BySmZVe7Aax&export=download&authuser=0&confirm=t&uuid=bfcdf235-3527-4d88-92cf-9a0595ba5627&at=AHZVoINNsy1AKbREdAR79sXRbBvN:1798253192220"
-    },
-          {
-      name: "Many More Ores",
-      image: "manymoreores.png",
-      desc: "Adds 14 ores and recipes (Swords, Armors, Tools and Blocks)",
-      date: "2026-12-25",
-      download: "https://drive.usercontent.google.com/download?id=1MF9j-pR-MUBycnM-taxQqdzJjJwKTAmS&export=download&authuser=0&confirm=t&uuid=54105972-a5ce-4bd2-bc93-6efcb18d6add&at=AHZVoIO1YxiVbmRtd4EvroMZ9zLc:1798253269879"
-    },
-          {
-      name: "My Nethers Delight",
-      image: "nethersdelight.png",
-      desc: "New Nether addon for Farmer's Delight",
-      date: "2026-12-25",
-      download: "https://drive.usercontent.google.com/download?id=1iTGF3LS_2mluoiQt8ObKDfKoQd1mIKiH&export=download&authuser=0&confirm=t&uuid=df68db57-48a1-48cd-a86f-ac579c00c198&at=AHZVoIOHCQLb_E-m3HBioage_nDd:1798253340479"
-    },
-          {
-      name: "Origins Mod",
-      image: "origins.png",
-      desc: "Players choose an Origin at the beginning of the game to gain benefits and drawbacks",
-      date: "2026-12-25",
-      download: "https://drive.usercontent.google.com/download?id=1f5rIL-Fc4YytbPr4O-x8dyHna3zj1XGj&export=download&authuser=0&confirm=t&uuid=737a2c66-d9ce-4daa-8ea9-776a7c0d90e3&at=AHZVoIPW3yAJOgIHNLvL2MKL3j91:1798253412040"
-    },
-          {
-      name: "Ruby Tools",
-      image: "rubytools.png",
-      desc: "A mod that lets you craft ruby armor and tools using rubies",
-      date: "2026-12-25",
-      download: "https://drive.usercontent.google.com/download?id=1IBrqVvEpfDR3eKb_3QeKZAm6DCNP2aex&export=download&authuser=0&confirm=t&uuid=ef36fac3-1d75-4577-bd46-d0ce10259d8e&at=AHZVoIOXZ97VOmMFmKZu1XVWk6sW:1798253497007"
-    },
-          {
-      name: "Useful Slime",
-      image: "usefulslime.png",
-      desc: "Adds slime armor and items with cool abilities",
-      date: "2026-12-25",
-      download: "https://drive.usercontent.google.com/download?id=1m7opENebnvEJ-M05eE95CYYkSf7G00hG&export=download&authuser=0&confirm=t&uuid=ea265abc-d6fb-4fe3-816a-8ae69228a927&at=AHZVoINXl_4_7HC9ypyu_EvEnLzd:1798253616501"
-    },
-           {
-      name: "Villager Names",
-      image: "villagernames.png",
-      desc: "🧑‍🌾 Gives all villager entities a default or custom name to liven up the world.",
-      date: "2026-12-25",
-      download: "https://drive.usercontent.google.com/download?id=1cgy7x0lGt8B95aPM4XIXr0zKS_72p6ZE&export=download&authuser=0&confirm=t&uuid=ba31a8c2-533c-4470-b93b-64022ea523be&at=AHZVoIMorFDUibzA6e5bX2Vte-UZ:1798253709113"
-    },
-           {
-      name: "Xp Tome",
-      image: "xptome.png",
-      desc: "Adds a book that can store an amount of XP.",
-      date: "2026-12-25",
-      download: "https://drive.usercontent.google.com/download?id=1JX-A6pK92mZAqoYZi2JZB0kKZOL1Rzir&export=download&authuser=0&confirm=t&uuid=a23ef067-4b21-43b1-bdc3-222f48babfd8&at=AHZVoIMTWaiug_ERg0GlpwbP3MT8:1798253803092"
-    },
-    {
-      name: "Biomes O Plenty",
-      image: "biomesoplenty.png",
-      desc: "Adds tons of new biomes and blocks to expand survival experience with over 51 new biomes.",
-      date: "2026-12-21",
-      download: "https://drive.usercontent.google.com/download?id=1wCNjD5428pJ43N_f7_so0TqmvuEprUyU&export=download&authuser=0&confirm=t&uuid=4c92862c-0857-4836-b2e4-a832c5f05e8f&at=AHZVoIPcNl16tzndDeewXRdp1OWR:1797899967715"
-    }
-  ];
+    ["Farmers Delight","Food","2026-12-21","farmersdelight.png","1YtWL1iH3L4ywqxYi6pylRQEROzeyyNH6","Farmers Delight adds an expansion to survival by adding new foods, blocks, and just adds new ways to cook foods in Minecraft with tons of variety."],
+    ["Mutant More","Mobs","2026-12-21","mutantmore.png","15RovLeRtMInwrb8RNx1oA9Z7aeW6IiK0","Mutant More adds tons of mutant mobs into the game"],
+    ["Artifacts","World","2026-12-25","artifacts.png","1SDvJ5VtH2KiLX5fVX1kqTe6aEWKwNnEs","Adds various treasure items that can be found through exploration"],
+    ["The Cave Dweller","Mobs","2026-12-25","cavedweller.png","1sEEAQmvnCow7H6CXPQNzwgWOOns_rspn","Adds a horrifying monster, and some extra cave sounds."],
+    ["Nulls Christmas Decor","World","2026-12-25","nullsdecor.png","10Nr_VQRg4wdKmzsal1eVG9UGafZC3Jnz","Christmas decorations with dyeable lights, ornamented trees, animated toys, working rocking chairs, and a gift-wrapping table for real player gifts."],
+    ["Christmas Delight","Food","2026-12-25","christmasdelight.png","1N8zwqb80fJaOYfq5AqMQQ2sR4g_mVie2","Adds christmas foods to farmers delight","Farmers Delight"],
+    ["Crabbers Delight","Food","2026-12-25","crabbersdelight.png","1cWOYFS5elGtk8L6aY0Yvo2PTvfGcDhu7","Crabber's Delight is an addon for the popular food mod, Farmer's Delight","Farmers Delight"],
+    ["Emerald Armor Mod","Gear","2026-12-25","emeraldarmor.png","1HWEMb30J-Rn2rxSmEHstm2jrQJymRijy","The Mod adds Emerald Armor and tools"],
+    ["Enders Delight","Food","2026-12-25","endersdelight.png","19QnaOowb-AuVa8hOkfRDzIWlajAm0NGI","🍇A Farmer's Delight which add ender themed food","Farmers Delight"],
+    ["Epic Knights","Gear","2026-12-25","epicknights.png","1vEY6knmpMXpNY-LJBI614BySmZVe7Aax","Adds medieval armor and weapons"],
+    ["Many More Ores","Gear","2026-12-25","manymoreores.png","1MF9j-pR-MUBycnM-taxQqdzJjJwKTAmS","Adds 14 ores and recipes (Swords, Armors, Tools and Blocks)"],
+    ["My Nethers Delight","Food","2026-12-25","nethersdelight.png","1iTGF3LS_2mluoiQt8ObKDfKoQd1mIKiH","New Nether addon for Farmer's Delight","Farmers Delight"],
+    ["Origins Mod","Gameplay","2026-12-25","origins.png","1f5rIL-Fc4YytbPr4O-x8dyHna3zj1XGj","Players choose an Origin at the beginning of the game to gain benefits and drawbacks"],
+    ["Ruby Tools","Gear","2026-12-25","rubytools.png","1IBrqVvEpfDR3eKb_3QeKZAm6DCNP2aex","A mod that lets you craft ruby armor and tools using rubies"],
+    ["Useful Slime","Gear","2026-12-25","usefulslime.png","1m7opENebnvEJ-M05eE95CYYkSf7G00hG","Adds slime armor and items with cool abilities"],
+    ["Villager Names","Mobs","2026-12-25","villagernames.png","1cgy7x0lGt8B95aPM4XIXr0zKS_72p6ZE","🧑‍🌾 Gives all villager entities a default or custom name to liven up the world."],
+    ["Xp Tome","Gameplay","2026-12-25","xptome.png","1JX-A6pK92mZAqoYZi2JZB0kKZOL1Rzir","Adds a book that can store an amount of XP."],
+    ["Biomes O Plenty","World","2026-12-21","biomesoplenty.png","1wCNjD5428pJ43N_f7_so0TqmvuEprUyU","Adds tons of new biomes and blocks to expand survival experience with over 51 new biomes."]
+  ].map(([name, category, date, image, id, desc, requires]) => ({
+    name, category, date, image, desc, requires,
+    download: `https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`
+  }));
 
-  const MODS_PER_PAGE = 6;
-  let currentPage = 1;
-  let currentQuery = "";
+  const PER_PAGE = 6;
+  let page = 1, category = "All";
+  const $ = id => document.getElementById(id);
 
-  const modListEl = document.getElementById("modList");
-  const modCountEl = document.getElementById("modCount");
-  const searchInputEl = document.getElementById("searchInput");
-  const paginationEl = document.getElementById("pagination");
-  const prevPageBtn = document.getElementById("prevPage");
-  const nextPageBtn = document.getElementById("nextPage");
-  const pageIndicatorEl = document.getElementById("pageIndicator");
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
 
   function openInAboutBlank(url) {
     const win = window.open("about:blank", "_blank");
     if (!win) return;
-    win.document.open();
-    win.document.write(
-      `<!DOCTYPE html><html><head><title>Download</title><style>body,html{margin:0;padding:0;width:100%;height:100%;background:#0d0d0d;color:#f5f5f5;font-family:sans-serif;display:flex;align-items:center;justify-content:center;overflow:hidden}iframe{border:none;width:100%;height:100%}</style></head><body><iframe src="${url}"></iframe></body></html>`
-    );
+    win.document.write(`<!DOCTYPE html><title>Download</title><style>body{margin:0;background:#0d0d0d}iframe{border:0;width:100vw;height:100vh}</style><iframe src="${url}"></iframe>`);
     win.document.close();
   }
 
-  function formatDate(dateStr) {
-    const d = new Date(dateStr + "T00:00:00");
-    if (isNaN(d.getTime())) return dateStr;
-    return d.toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "short",
-      day: "numeric"
-    });
+  function card(mod) {
+    const box = el("div", "card");
+    const img = el("img", "icon");
+    img.alt = "";
+    img.onerror = () => {
+      img.onerror = null;
+      img.src = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72"><rect width="72" height="72" fill="#222"/><text x="36" y="44" text-anchor="middle" fill="#999" font-family="sans-serif" font-size="22">${mod.name[0]}</text></svg>`);
+    };
+    img.src = mod.image;
+
+    const info = el("div", "info");
+    const date = new Date(mod.date + "T00:00:00").toLocaleDateString("en-US", { year:"numeric", month:"short", day:"numeric" });
+    info.append(el("h2", "", mod.name), el("span", "date", date), el("p", "desc", mod.desc));
+    if (mod.requires) info.append(el("p", "requires", `Also needs ${mod.requires}`));
+
+    const btn = el("button", "download", "Download");
+    btn.addEventListener("click", () => openInAboutBlank(mod.download));
+    box.append(img, info, btn);
+    return box;
   }
 
-  function renderMods() {
-    const q = currentQuery.trim().toLowerCase();
-    const filtered = mods
-      .slice()
-      .sort((a, b) => new Date(b.date) - new Date(a.date))
-      .filter(mod =>
-        mod.name.toLowerCase().includes(q) ||
-        mod.desc.toLowerCase().includes(q)
-      );
+  function render() {
+    const q = $("search").value.trim().toLowerCase();
+    const newest = $("sort").value === "new";
+    const found = mods
+      .filter(m => (category === "All" || m.category === category) && (m.name + " " + m.desc).toLowerCase().includes(q))
+      .sort((a, b) => (newest && b.date.localeCompare(a.date)) || a.name.localeCompare(b.name));
+    const total = Math.ceil(found.length / PER_PAGE);
+    page = Math.min(page, total || 1);
 
-    modCountEl.textContent = `${filtered.length} ${filtered.length === 1 ? "mod" : "mods"}`;
-    modListEl.innerHTML = "";
-
-    if (filtered.length === 0) {
-      paginationEl.style.display = "none";
-      const empty = document.createElement("div");
-      empty.className = "empty-state";
-      empty.textContent = "No mods matched your search.";
-      modListEl.appendChild(empty);
-      return;
-    }
-
-    const totalPages = Math.max(1, Math.ceil(filtered.length / MODS_PER_PAGE));
-    if (currentPage > totalPages) currentPage = totalPages;
-
-    const start = (currentPage - 1) * MODS_PER_PAGE;
-    const pageItems = filtered.slice(start, start + MODS_PER_PAGE);
-
-    paginationEl.style.display = "flex";
-    pageIndicatorEl.textContent = String(currentPage);
-    prevPageBtn.disabled = currentPage <= 1;
-    nextPageBtn.disabled = currentPage >= totalPages;
-
-    pageItems.forEach(mod => {
-      const card = document.createElement("div");
-      card.className = "mod-card";
-
-      const img = document.createElement("img");
-      img.className = "mod-icon";
-      img.src = mod.image;
-      img.alt = mod.name;
-      img.onerror = function() {
-        this.onerror = null;
-        this.src = "data:image/svg+xml;utf8," + encodeURIComponent(
-          `<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72"><rect width="72" height="72" fill="#222222"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#888888" font-family="sans-serif" font-size="22" font-weight="bold">${mod.name.charAt(0).toUpperCase()}</text></svg>`
-        );
-      };
-
-      const info = document.createElement("div");
-      info.className = "mod-info";
-
-      const header = document.createElement("div");
-      header.className = "mod-header";
-
-      const title = document.createElement("div");
-      title.className = "mod-name";
-      title.textContent = mod.name;
-
-      const date = document.createElement("span");
-      date.className = "mod-date";
-      date.textContent = formatDate(mod.date);
-
-      header.appendChild(title);
-      header.appendChild(date);
-
-      const desc = document.createElement("p");
-      desc.className = "mod-desc";
-      desc.textContent = mod.desc;
-
-      info.appendChild(header);
-      info.appendChild(desc);
-
-      const btn = document.createElement("button");
-      btn.className = "download-btn";
-      btn.textContent = "Download";
-      btn.addEventListener("click", () => openInAboutBlank(mod.download));
-
-      card.appendChild(img);
-      card.appendChild(info);
-      card.appendChild(btn);
-      modListEl.appendChild(card);
-    });
+    $("count").textContent = `${found.length} ${found.length === 1 ? "mod" : "mods"}`;
+    $("list").replaceChildren(...found.slice((page - 1) * PER_PAGE, page * PER_PAGE).map(card));
+    if (!found.length) $("list").append(el("div", "empty", "No mods matched. Try another word or choose All."));
+    $("pages").style.display = total > 1 ? "flex" : "none";
+    $("indicator").textContent = `${page} of ${total}`;
+    $("prev").disabled = page <= 1;
+    $("next").disabled = page >= total;
   }
 
-  prevPageBtn.addEventListener("click", () => {
-    if (currentPage > 1) {
-      currentPage--;
-      renderMods();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+  ["All", ...new Set(mods.map(m => m.category))].forEach(name => {
+    const count = mods.filter(m => name === "All" || m.category === name).length;
+    const chip = el("button", "", `${name} (${count})`);
+    chip.type = "button";
+    chip.setAttribute("aria-pressed", name === category);
+    chip.addEventListener("click", () => {
+      category = name;
+      page = 1;
+      [...$("filters").children].forEach(c => c.setAttribute("aria-pressed", c === chip));
+      render();
+    });
+    $("filters").append(chip);
+  });
+
+  const turn = step => { page += step; render(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  $("prev").addEventListener("click", () => turn(-1));
+  $("next").addEventListener("click", () => turn(1));
+  ["search", "sort"].forEach(id => $(id).addEventListener("input", () => { page = 1; render(); }));
+  document.addEventListener("keydown", e => {
+    if (e.key === "/" && document.activeElement !== $("search")) {
+      e.preventDefault();
+      $("search").focus();
     }
   });
 
-  nextPageBtn.addEventListener("click", () => {
-    currentPage++;
-    renderMods();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
-
-  searchInputEl.addEventListener("input", e => {
-    currentQuery = e.target.value;
-    currentPage = 1;
-    renderMods();
-  });
-
-  renderMods();
+  render();
 </script>
 </body>
 </html>
